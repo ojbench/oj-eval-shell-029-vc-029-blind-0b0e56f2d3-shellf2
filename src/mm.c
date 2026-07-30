@@ -135,7 +135,9 @@ static block_t *extend_heap(size_t bytes) {
     write_block(bp, size, 0);
     heap_brk += size;
     PUT(heap_brk, PACK(0, 1));
-    return coalesce((block_t *)bp);
+    block_t *blk = coalesce((block_t *)bp);
+    insert_free(blk);
+    return blk;
 }
 
 static block_t *find_fit(size_t asize) {
