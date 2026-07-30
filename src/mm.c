@@ -25,8 +25,8 @@ struct block {
 #define WSIZE       sizeof(size_t)
 #define DSIZE       (2 * WSIZE)
 #define MIN_BLOCK    (4 * WSIZE)
-#define CHUNK_SIZE   (1u << 20)
-#define RESERVE_SIZE (1u << 30)
+#define CHUNK_SIZE   (1u << 18)
+#define RESERVE_SIZE (64u << 20)
 
 #define ALIGN(size)      (((size) + (WSIZE - 1)) & ~(WSIZE - 1))
 #define PACK(size, alloc) ((size) | (alloc))
