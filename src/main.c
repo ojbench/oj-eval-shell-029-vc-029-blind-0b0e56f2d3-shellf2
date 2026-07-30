@@ -1,7 +1,5 @@
-#include <stdio.h>
+#include "mm.h"
+
 int main(void) {
-    // This assignment is evaluated by the Online Judge using a custom harness.
-    // No input/output is required from this program.
-    // Simply exit successfully.
-    return 0;
+    return mm_init() == 0 ? 0 : 1;
 }
